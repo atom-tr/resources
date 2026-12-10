@@ -1,6 +1,11 @@
 ---
 trigger: glob
 globs: "**/Chart.yaml, **/values*.yaml, **/templates/**, **/charts/**"
+paths:
+  - "**/Chart.yaml"
+  - "**/values*.yaml"
+  - "**/templates/**"
+  - "**/charts/**"
 description: Helm chart conventions and upgrade safety
 ---
 

@@ -7,4 +7,4 @@ description: IaC and DevOps practice standards
 - Never hardcode secrets; use env vars, Vault, or Sealed Secrets.
 - All scripts/configs must be idempotent (safe to re-run).
 - Pin versions for tools, images, dependencies; avoid `latest`.
-- Structured JSON logging for scripts and services.
+- Structured JSON logging for services and long-running jobs; CLI tools may print human-readable text.
