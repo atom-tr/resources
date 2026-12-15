@@ -6,7 +6,7 @@ import re
 import sys
 
 COMMAND_ENV_REGEX = re.compile(
-    r'(?:^|[\s;|&`$(<>"\'])(?:\.?/|[a-zA-Z0-9_\-./~]*/)?\.env(?:\.[a-zA-Z0-9_.-]+)?(?=[\s;|&`$)<>"\']|$)'
+    r'(?:^|[\s;|&`$(<>"\'])(?:\.?[/\\]|[a-zA-Z0-9_\-./\\~:]*[/\\])?\.env(?:\.[a-zA-Z0-9_.-]+)?(?=[\s;|&`$)<>"\']|$)'
 )
 
 
@@ -37,7 +37,7 @@ def main() -> None:
         for key in ("path", "glob"):
             if is_env_path(args.get(key) or ""):
                 deny(f"searching environment file '{args.get(key)}' is denied.")
-    elif tool == "Bash":
+    elif tool in ("Bash", "PowerShell"):
         command = args.get("command", "")
         if COMMAND_ENV_REGEX.search(command):
             deny(f"command touches a .env file: '{command}'.")
