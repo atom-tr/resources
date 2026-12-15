@@ -6,13 +6,27 @@ import re
 import sys
 
 COMMAND_ENV_REGEX = re.compile(
-    r'(?:^|[\s;|&`$(<>"\'])(?:\.?/|[a-zA-Z0-9_\-./~]*/)?\.env(?:\.[a-zA-Z0-9_.-]+)?(?=[\s;|&`$)<>"\']|$)'
+    r'(?:^|[\s;|&`$(<>"\'])(?:\.?/|[a-zA-Z0-9_\-./~]*/)?(\.env(?:\.[a-zA-Z0-9_.-]+)?)(?=[\s;|&`$)<>"\']|$)'
 )
+
+TEMPLATE_SUFFIXES = {"example", "sample", "template", "tmpl", "tpl", "dist", "defaults"}
+
+
+def is_template(name: str) -> bool:
+    return name.lower().rsplit(".", 1)[-1] in TEMPLATE_SUFFIXES
+
+
+def is_env_name(name: str) -> bool:
+    return (name == ".env" or name.startswith(".env.")) and not is_template(name)
 
 
 def is_env_path(path: str) -> bool:
     base = os.path.basename(path.rstrip("/\\")) if path else ""
-    return base == ".env" or base.startswith(".env.")
+    return is_env_name(base)
+
+
+def command_touches_env(command: str) -> bool:
+    return any(is_env_name(m.group(1)) for m in COMMAND_ENV_REGEX.finditer(command))
 
 
 def deny(reason: str) -> None:
@@ -39,7 +53,7 @@ def main() -> None:
                 deny(f"searching environment file '{args.get(key)}' is denied.")
     elif tool == "Bash":
         command = args.get("command", "")
-        if COMMAND_ENV_REGEX.search(command):
+        if command_touches_env(command):
             deny(f"command touches a .env file: '{command}'.")
 
     sys.exit(0)
