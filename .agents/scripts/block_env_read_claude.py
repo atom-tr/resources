@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Claude Code PreToolUse hook: block reads of .env files. Exit 2 = deny."""
 import json
-import os
 import re
 import sys
 
@@ -21,7 +20,7 @@ def is_env_name(name: str) -> bool:
 
 
 def is_env_path(path: str) -> bool:
-    base = os.path.basename(path.rstrip("/\\")) if path else ""
+    base = re.split(r"[/\\]", path.rstrip("/\\"))[-1] if path else ""
     return is_env_name(base)
 
 

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import json
-import os
 import re
 import sys
 
@@ -18,7 +17,7 @@ def is_env_name(name: str) -> bool:
 def is_env_path(path: str) -> bool:
     if not path:
         return False
-    return is_env_name(os.path.basename(path.rstrip('/\\')))
+    return is_env_name(re.split(r'[/\\]', path.rstrip('/\\'))[-1])
 
 def command_touches_env(command: str) -> bool:
     return any(is_env_name(m.group(1)) for m in COMMAND_ENV_REGEX.finditer(command))
