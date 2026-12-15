@@ -25,7 +25,7 @@ HOOKS_DST = CLAUDE_DIR / "hooks"
 SETTINGS = CLAUDE_DIR / "settings.json"
 
 HOOK_NAME = "block_env_read_claude.py"
-HOOK_MATCHER = "Read|Edit|Write|NotebookEdit|Grep|Bash"
+HOOK_MATCHER = "Read|Edit|Write|NotebookEdit|Grep|Bash|PowerShell"
 
 
 def log(msg: str) -> None:
