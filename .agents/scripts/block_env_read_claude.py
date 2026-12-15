@@ -1,18 +1,34 @@
 #!/usr/bin/env python3
-"""Claude Code PreToolUse hook: block reads of .env files. Exit 2 = deny."""
+"""Claude Code PreToolUse hook: block reads of real .env files. Exit 2 = deny.
+
+Template files such as .env.example, .env.sample or .env.template are allowed.
+"""
 import json
 import os
 import re
 import sys
 
 COMMAND_ENV_REGEX = re.compile(
-    r'(?:^|[\s;|&`$(<>"\'])(?:\.?[/\\]|[a-zA-Z0-9_\-./\\~:]*[/\\])?\.env(?:\.[a-zA-Z0-9_.-]+)?(?=[\s;|&`$)<>"\']|$)'
+    r'(?:^|[\s;|&`$(<>"\'])(?:\.?[/\\]|[a-zA-Z0-9_\-./\\~:]*[/\\])?(\.env(?:\.[a-zA-Z0-9_.-]+)?)(?=[\s;|&`$)<>"\']|$)'
 )
 
 
+# Last suffix of a template file, e.g. ".env.example" or ".env.local.sample"
+TEMPLATE_SUFFIXES = {"example", "examples", "sample", "template", "tpl", "dist", "defaults"}
+
+
+def is_real_env_name(base: str) -> bool:
+    if base == ".env":
+        return True
+    if not base.startswith(".env."):
+        return False
+    return base.rsplit(".", 1)[-1].lower() not in TEMPLATE_SUFFIXES
+
+
 def is_env_path(path: str) -> bool:
-    base = os.path.basename(path.rstrip("/\\")) if path else ""
-    return base == ".env" or base.startswith(".env.")
+    # Split on both separators so Windows paths work on any OS
+    base = re.split(r"[/\\]", path.rstrip("/\\"))[-1] if path else ""
+    return is_real_env_name(base)
 
 
 def deny(reason: str) -> None:
@@ -39,7 +55,7 @@ def main() -> None:
                 deny(f"searching environment file '{args.get(key)}' is denied.")
     elif tool in ("Bash", "PowerShell"):
         command = args.get("command", "")
-        if COMMAND_ENV_REGEX.search(command):
+        if any(is_real_env_name(m.group(1)) for m in COMMAND_ENV_REGEX.finditer(command)):
             deny(f"command touches a .env file: '{command}'.")
 
     sys.exit(0)
