@@ -14,7 +14,7 @@ COMMAND_ENV_REGEX = re.compile(
 
 
 # Last suffix of a template file, e.g. ".env.example" or ".env.local.sample"
-TEMPLATE_SUFFIXES = {"example", "examples", "sample", "template", "tpl", "dist", "defaults"}
+TEMPLATE_SUFFIXES = {"example", "examples", "sample", "template", "tmpl", "tpl", "dist", "defaults"}
 
 
 def is_real_env_name(base: str) -> bool:
