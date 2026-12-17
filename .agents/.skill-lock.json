@@ -1,0 +1,250 @@
+{
+  "version": 3,
+  "skills": {
+    "alerting-irm": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-core/alerting-irm/SKILL.md",
+      "skillFolderHash": "6ce7265fdb80bfb5b8a92378e7c32c1fec6d4290",
+      "pluginName": "grafana-core",
+      "installedAt": "2026-04-28T01:47:55.156Z",
+      "updatedAt": "2026-04-28T01:47:55.156Z"
+    },
+    "alloy": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-core/alloy/SKILL.md",
+      "skillFolderHash": "e95c62fdfd5f162d4a58acac28dd86512947cc47",
+      "pluginName": "grafana-core",
+      "installedAt": "2026-04-28T01:47:55.158Z",
+      "updatedAt": "2026-04-28T01:47:55.158Z"
+    },
+    "beyla": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-core/beyla/SKILL.md",
+      "skillFolderHash": "2bf7d55f143c308d8d35e35a4e5ed365c1295864",
+      "pluginName": "grafana-core",
+      "installedAt": "2026-04-28T01:47:55.162Z",
+      "updatedAt": "2026-04-28T01:47:55.162Z"
+    },
+    "dashboarding": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-core/dashboarding/SKILL.md",
+      "skillFolderHash": "24940db4fc5cbf67ed219de9f8855f2510c82436",
+      "pluginName": "grafana-core",
+      "installedAt": "2026-04-28T01:47:55.163Z",
+      "updatedAt": "2026-04-28T01:47:55.163Z"
+    },
+    "opentelemetry": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-core/opentelemetry/SKILL.md",
+      "skillFolderHash": "88b1c089a5e0dfad4b7aa0bacc8261cde0bd451f",
+      "pluginName": "grafana-core",
+      "installedAt": "2026-04-28T01:47:55.164Z",
+      "updatedAt": "2026-04-28T01:47:55.164Z"
+    },
+    "promql": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-core/promql/SKILL.md",
+      "skillFolderHash": "6f529ce21330feaedf6705fa96001056447639ea",
+      "pluginName": "grafana-core",
+      "installedAt": "2026-04-28T01:47:55.164Z",
+      "updatedAt": "2026-04-28T01:47:55.164Z"
+    },
+    "loki": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-lgtm/loki/SKILL.md",
+      "skillFolderHash": "eb7b299e3a84bc103dbc1ce767a4afd4492ad843",
+      "pluginName": "grafana-lgtm",
+      "installedAt": "2026-04-28T01:47:55.165Z",
+      "updatedAt": "2026-04-28T01:47:55.165Z"
+    },
+    "mimir": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-lgtm/mimir/SKILL.md",
+      "skillFolderHash": "65168587ad41e9096fed0ae7c0ab954928e55023",
+      "pluginName": "grafana-lgtm",
+      "installedAt": "2026-04-28T01:47:55.166Z",
+      "updatedAt": "2026-04-28T01:47:55.166Z"
+    },
+    "prometheus": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-lgtm/prometheus/SKILL.md",
+      "skillFolderHash": "c7e1330562e426bc64b6f4b0425d32f6b3cdfd32",
+      "pluginName": "grafana-lgtm",
+      "installedAt": "2026-04-28T01:47:55.166Z",
+      "updatedAt": "2026-04-28T01:47:55.166Z"
+    },
+    "pyroscope": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-lgtm/pyroscope/SKILL.md",
+      "skillFolderHash": "1c360d3d38344195414a7441f3b33d1621e1d91b",
+      "pluginName": "grafana-lgtm",
+      "installedAt": "2026-04-28T01:47:55.167Z",
+      "updatedAt": "2026-04-28T01:47:55.167Z"
+    },
+    "tempo": {
+      "source": "grafana/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/skills.git",
+      "skillPath": "skills/grafana-lgtm/tempo/SKILL.md",
+      "skillFolderHash": "d98f0e2f3bebbb1f5d7a46d0700e550aaaa98563",
+      "pluginName": "grafana-lgtm",
+      "installedAt": "2026-04-28T01:47:55.168Z",
+      "updatedAt": "2026-04-28T01:47:55.168Z"
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "skillFolderHash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d",
+      "installedAt": "2026-04-28T01:48:11.915Z",
+      "updatedAt": "2026-04-28T01:48:11.915Z"
+    },
+    "agents-sdk": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/agents-sdk/SKILL.md",
+      "skillFolderHash": "fe7c98385541543a62abf65090654fcbc181c8b7",
+      "installedAt": "2026-07-01T09:37:25.729Z",
+      "updatedAt": "2026-07-01T09:37:25.729Z"
+    },
+    "cloudflare": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/cloudflare/SKILL.md",
+      "skillFolderHash": "a92bec38b7b5ff5e634b509c7ff3c289d9d61290",
+      "installedAt": "2026-07-01T09:37:25.731Z",
+      "updatedAt": "2026-07-01T09:37:25.731Z"
+    },
+    "cloudflare-email-service": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/cloudflare-email-service/SKILL.md",
+      "skillFolderHash": "af7bd16246149247d4b699382d951dc376491bac",
+      "installedAt": "2026-07-01T09:37:25.733Z",
+      "updatedAt": "2026-07-01T09:37:25.733Z"
+    },
+    "cloudflare-one": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/cloudflare-one/SKILL.md",
+      "skillFolderHash": "c692b9ddaf8ac60485b758a22100be27e4ec782e",
+      "installedAt": "2026-07-01T09:37:25.734Z",
+      "updatedAt": "2026-07-01T09:37:25.734Z"
+    },
+    "cloudflare-one-migrations": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/cloudflare-one-migrations/SKILL.md",
+      "skillFolderHash": "6ab7a1f3220dae699b5cb1325ec86b952ccf6a3e",
+      "installedAt": "2026-07-01T09:37:25.736Z",
+      "updatedAt": "2026-07-01T09:37:25.736Z"
+    },
+    "durable-objects": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/durable-objects/SKILL.md",
+      "skillFolderHash": "72810f48414f2e68d0aa65a8895f749c959dea91",
+      "installedAt": "2026-07-01T09:37:25.744Z",
+      "updatedAt": "2026-07-01T09:37:25.744Z"
+    },
+    "sandbox-sdk": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/sandbox-sdk/SKILL.md",
+      "skillFolderHash": "4d90eab74b6f49050c92b95ba635bc99c41671e9",
+      "installedAt": "2026-07-01T09:37:25.745Z",
+      "updatedAt": "2026-07-01T09:37:25.745Z"
+    },
+    "turnstile-spin": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/turnstile-spin/SKILL.md",
+      "skillFolderHash": "01e688ce9dbccde387cd0bf10b54df05884f2dda",
+      "installedAt": "2026-07-01T09:37:25.747Z",
+      "updatedAt": "2026-07-01T09:37:25.747Z"
+    },
+    "web-perf": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/web-perf/SKILL.md",
+      "skillFolderHash": "e8e8c50ca6abf0849a4d9d69c1bed8b98b5d7411",
+      "installedAt": "2026-07-01T09:37:25.749Z",
+      "updatedAt": "2026-07-01T09:37:25.749Z"
+    },
+    "workers-best-practices": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/workers-best-practices/SKILL.md",
+      "skillFolderHash": "7dd384e79c76d3e388dfe53e12e93642679ff1fd",
+      "installedAt": "2026-07-01T09:37:25.751Z",
+      "updatedAt": "2026-07-01T09:37:25.751Z"
+    },
+    "wrangler": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "skillPath": "skills/wrangler/SKILL.md",
+      "skillFolderHash": "45cc198b2aad3f06e8abf91333f55fbe7579f659",
+      "installedAt": "2026-07-01T09:37:25.752Z",
+      "updatedAt": "2026-07-01T09:37:25.752Z"
+    },
+    "skill-creator": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
+      "pluginName": "example-skills",
+      "installedAt": "2026-08-25T07:53:40.136Z",
+      "updatedAt": "2026-08-25T07:53:40.136Z"
+    }
+  },
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "antigravity",
+    "cline",
+    "codex",
+    "cursor",
+    "deepagents",
+    "firebender",
+    "gemini-cli",
+    "github-copilot",
+    "kimi-cli",
+    "opencode",
+    "warp"
+  ]
+}

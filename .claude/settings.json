@@ -1,0 +1,110 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "allow": [
+      "mcp__grafana__list_datasources",
+      "mcp__grafana__get_datasource",
+      "mcp__grafana__query_prometheus",
+      "mcp__grafana__list_prometheus_metric_names",
+      "mcp__grafana__list_prometheus_label_names",
+      "mcp__grafana__list_prometheus_label_values",
+      "mcp__grafana__query_loki_logs",
+      "mcp__grafana__list_loki_label_names",
+      "mcp__grafana__list_loki_label_values",
+      "mcp__grafana__search_dashboards",
+      "mcp__grafana__get_dashboard_by_uid",
+      "mcp__grafana__list_alert_groups",
+      "mcp__kubernetes__configuration_contexts_list",
+      "mcp__kubernetes__namespaces_list",
+      "mcp__kubernetes__api_resources_list",
+      "mcp__kubernetes__resources_list",
+      "mcp__kubernetes__resources_get",
+      "mcp__kubernetes__pods_list",
+      "mcp__kubernetes__pods_list_in_namespace",
+      "mcp__kubernetes__pods_get",
+      "mcp__kubernetes__pods_log",
+      "mcp__kubernetes__pods_top",
+      "mcp__kubernetes__nodes_top",
+      "mcp__kubernetes__nodes_stats_summary",
+      "mcp__kubernetes__events_list",
+      "mcp__codegraph__codegraph_status",
+      "mcp__codegraph__codegraph_files",
+      "mcp__codegraph__codegraph_search",
+      "mcp__codegraph__codegraph_explore",
+      "mcp__cloudflare-docs__search_cloudflare_documentation"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "mcp__grafana__update_dashboard",
+      "mcp__grafana__create_folder",
+      "mcp__grafana__create_incident",
+      "mcp__grafana__update_annotation"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "skillOverrides": {
+    "git-guardrails-claude-code": "off",
+    "no-comments": "off",
+    "edit-article": "off",
+    "ubiquitous-language": "off"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/tyson/resources/.agents/skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh"
+          },
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Read|Edit|Write|Grep|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/tyson/resources/.agents/scripts/block_env_read_claude.py"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/tyson/resources/.claude/hooks/english-coach.sh",
+            "timeout": 60,
+            "statusMessage": "Checking English..."
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "engineering@synced": false
+  },
+  "theme": "dark",
+  "extraKnownMarketplaces": {
+    "diagram-design": {
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
+      }
+    }
+  }
+}
